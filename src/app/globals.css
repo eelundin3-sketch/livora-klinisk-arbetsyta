@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Livora — Design Tokens · "Light + Liv Labs Green" (McKinsey-clean)
+   Ported from the approved Liv Labs token set (Demo/Boss Clinic Account).
+
+   FEEL: light, McKinsey-clean — white canvas, hairline rules, crisp
+   authoritative typography, generous whitespace. Green is used
+   SPARINGLY and purposefully.
+
+   Hard semantic rule (preserved from the product plan):
+     · green  = "verified / clinician-confirmed"
+     · amber  = "model-generated / unverified / needs review"
+     · green is NOT decoration; green MEANS clinician-confirmed.
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #20231e;
+  --ink-2: #3a3f38;
+  --muted: #74786e;
+  --faint: #9c9f94;
+
+  --green: #06402b;
+  --green-2: #1a5e40;
+  --green-soft: #e9f0eb;
+  --green-line: #d7e2da;
+
+  --canvas: #f7f5f0;
+  --card: #ffffff;
+  --sidebar-bg: #efebe3;
+  --line: #e9e5dc;
+  --line-2: #f0ede5;
+
+  --amber: #c2671c;
+  --amber-soft: #fbebda;
+  --amber-line: #f3d8bd;
+
+  --rose: #ae4034;
+  --rose-soft: #f6e9e5;
+  --rose-line: #ecd0ca;
+
+  --shadow: 0 1px 2px rgba(32, 35, 30, 0.03);
+  --shadow-lift: 0 2px 5px rgba(32, 35, 30, 0.05), 0 14px 34px rgba(32, 35, 30, 0.06);
+  --shadow-green: 0 12px 32px rgba(6, 64, 43, 0.16);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 160ms;
+  --motion-base: 340ms;
+  --motion-state: 360ms; /* draft→signed→written transitions */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-state: 0ms;
   }
 }
 
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+
+  --color-brand: var(--green);
+  --color-brand-2: var(--green-2);
+  --color-brand-soft: var(--green-soft);
+  --color-brand-line: var(--green-line);
+
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-sidebar: var(--sidebar-bg);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+
+  --color-verified: var(--green);
+  --color-verified-2: var(--green-2);
+  --color-verified-soft: var(--green-soft);
+  --color-unverified: var(--amber);
+  --color-unverified-soft: var(--amber-soft);
+  --color-unverified-line: var(--amber-line);
+
+  --color-danger: var(--rose);
+  --color-danger-soft: var(--rose-soft);
+  --color-danger-line: var(--rose-line);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+
+  --shadow-sm: var(--shadow);
+  --shadow-md: var(--shadow-lift);
+  --shadow-green: var(--shadow-green);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--green-soft);
 }
